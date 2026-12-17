@@ -27,7 +27,7 @@
   --mono:'Space Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:default}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--acid);color:var(--ink)}
@@ -84,6 +84,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,6,19,.72);backdrop-fi
 .navlinks a:hover{color:#fff}
 .navlinks a:hover::after,.navlinks a.on::after{width:100%}
 .navlinks a.on{color:#fff}
+.navlinks a.btn-hot,.navlinks a.btn-hot:hover{color:var(--ink)}
 .burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:10px;padding:.5rem .75rem;font-family:var(--mono);font-size:.78rem;cursor:pointer}
 
 /* ===== buttons (magnetic + shine) ===== */
@@ -203,6 +204,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,6,19,.72);backdrop-fi
 .light .card{background:#fff;border-color:rgba(10,6,19,.1);box-shadow:0 12px 34px rgba(10,6,19,.07)}
 .light .card::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.1),transparent 45%)}
 .light .tag{color:#6c6480;border-color:rgba(10,6,19,.18)}
+.light .tag.t-coral{color:var(--coral);border-color:rgba(255,77,94,.5)}
 .light .eyebrow{color:#7c3aed}
 .light .eyebrow::before{background:#7c3aed;box-shadow:none}
 
@@ -234,9 +236,19 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,6,19,.72);backdrop-fi
 .plan{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.8rem;position:relative;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
 .plan:hover{transform:translateY(-8px);box-shadow:0 28px 70px rgba(0,0,0,.5)}
 .pname{font-family:var(--display);font-weight:900;font-size:1.15rem}
-.pprice{font-family:var(--display);font-weight:900;font-size:2.3rem;margin:.7rem 0 .15rem}
+.pprice{font-family:var(--display);font-weight:900;font-size:2.3rem;margin:.7rem 0 .15rem;line-height:1.05}
 .pprice small{font-size:.85rem;color:var(--dim);font-family:var(--mono);font-weight:400}
+.pprice small.term{display:block;margin-top:.35rem;color:var(--acid);font-weight:700;font-size:.78rem;letter-spacing:.01em}
+.pwas{display:inline-block;margin-right:.45rem;font-size:1.15rem;color:var(--dim);text-decoration:line-through;text-decoration-thickness:2px;font-weight:700;vertical-align:.28rem}
+.offer-terms{font-family:var(--mono);font-size:.72rem;line-height:1.45;color:var(--acid);margin:.35rem 0 .75rem}
 .pfor{font-size:.83rem;color:var(--dim);min-height:3.4em;margin-bottom:.9rem}
+.plan-founding{border-color:rgba(204,255,0,.55);box-shadow:0 0 0 1px rgba(204,255,0,.12)}
+.plan-founding .flag{background:var(--coral);color:#fff;box-shadow:0 0 24px rgba(255,77,94,.4)}
+.plan-founding .btn{padding:.95rem .55rem;white-space:nowrap}
+.preview-price{font-family:var(--display);font-weight:900;font-size:1.45rem;color:var(--ink);line-height:1.15;margin:.45rem 0 .55rem}
+.preview-price s{font-size:.95rem;color:#8b849c;margin-right:.35rem;font-weight:700;text-decoration-thickness:2px;vertical-align:.12rem}
+.preview-price small{display:block;margin-top:.15rem;font-size:.72rem;font-family:var(--mono);font-weight:700;color:#7c3aed}
+.pay-note{font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--dim);text-align:center;margin-top:.75rem}
 .plan ul{list-style:none;flex:1;margin-bottom:1.4rem}
 .plan li{font-size:.88rem;padding:.44rem 0 .44rem 1.4rem;position:relative;color:#d3caec;border-bottom:1px dashed rgba(190,160,255,.09)}
 .plan li::before{content:"+";position:absolute;left:0;color:var(--cyan);font-family:var(--mono);font-weight:700}
@@ -252,10 +264,21 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,6,19,.72);backdrop-fi
 .avatar{aspect-ratio:1;border-radius:26px;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:2.6rem;color:var(--ink);background:linear-gradient(140deg,var(--acid),var(--cyan) 55%,var(--violet));position:relative;overflow:hidden;animation:avatarglow 5s ease-in-out infinite}
 @keyframes avatarglow{0%,100%{box-shadow:0 0 40px rgba(204,255,0,.25)}50%{box-shadow:0 0 70px rgba(34,230,255,.4)}}
 .avatar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(10,6,19,.14) 5px 6px)}
-.avatar.small{font-size:1.4rem;border-radius:18px;width:72px;height:72px;flex:none;animation:none}
-.tm{display:flex;gap:1.1rem;align-items:flex-start}
-.tm b{font-family:var(--display);font-size:.95rem}
-.tm .role{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#7c3aed;margin:.2rem 0 .5rem;display:block}
+.where{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-top:.95rem}
+.story{max-width:68ch;display:grid;gap:1.05rem;font-size:1.05rem;color:#3a334c}
+.story h3{font-size:1.2rem;margin-top:.35rem}
+.how{list-style:none;display:grid;gap:.8rem}
+.how li{padding-left:1.35rem;position:relative;line-height:1.55}
+.how li::before{content:"→";position:absolute;left:0;top:0;color:#7c3aed;font-weight:700}
+.how strong{font-family:var(--display);font-weight:700}
+.founding-line{border-left:3px solid #7c3aed;padding:.1rem 0 .1rem 1rem}
+.contact-links{display:grid;gap:.45rem;margin-top:1.5rem}
+.contact-links a{font-family:var(--mono);font-size:.84rem;color:var(--cyan);width:fit-content}
+.contact-links a:hover{color:var(--acid)}
+.f-contact{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin-top:.9rem}
+.f-contact a{font-size:.88rem;color:#cfc6e8}
+.f-contact a:hover{color:var(--acid)}
+.f-social{display:flex;gap:1rem;flex-wrap:wrap}
 
 /* ===== cases ===== */
 .case .meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
@@ -320,11 +343,12 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
   .stack{max-width:440px}
 }
 @media (max-width:720px){
-  .navlinks{position:fixed;inset:70px 0 auto 0;background:rgba(10,6,19,.97);flex-direction:column;align-items:flex-start;padding:1.4rem 5vw 2rem;gap:1.1rem;border-bottom:1px solid var(--line);display:none}
+  .navlinks{position:fixed;inset:70px 0 auto 0;background:#0a0613;flex-direction:column;align-items:flex-start;padding:1.4rem 5vw 2rem;gap:1.1rem;border-bottom:1px solid var(--line);display:none}
   .navlinks.show{display:flex}
   .burger{display:block}
   .grid2,.grid3,.grid4,.plans,.versus,.stats{grid-template-columns:1fr}
   .enterprise{flex-direction:column;align-items:flex-start}
+  .plan-founding{margin-top:1.1rem}
   #cursorGlow{display:none}
 }
 </style>
@@ -347,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
       <a href="#cases" data-nav="cases">Growth Lab</a>
       <a href="#faq" data-nav="faq">FAQ</a>
       <a href="#contact" data-nav="contact">Contact</a>
-      <a href="#contact" class="btn btn-hot btn-sm magnetic">Start Getting Popular</a>
+      <a href="#contact" class="btn btn-hot btn-sm magnetic">Book a free call</a>
     </nav>
     <button class="burger" id="burger" aria-label="Toggle menu">MENU</button>
   </div>
@@ -368,9 +392,10 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
           <span class="line"><span class="word glitch" data-text="On Purpose." style="animation-delay:.18s">On Purpose.</span></span>
         </h1>
         <p class="lead" style="margin-top:1.3rem">wannabepopular is a disruption-first digital marketing agency for influencers, brands, and businesses that refuse to stay invisible.</p>
+        <p class="where">Based in Dubai, working worldwide.</p>
         <div class="cta-row">
-          <a href="#contact" class="btn btn-hot magnetic">Start Getting Popular</a>
-          <a href="#pricing" class="btn btn-ghost magnetic">View Subscription Plans</a>
+          <a href="#contact" class="btn btn-hot magnetic">Book my free 20-min call</a>
+          <a href="https://www.instagram.com/wbpopular/" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">DM 'AUDIT' on Instagram</a>
         </div>
         <p class="intro">We build attention engines. We turn unknown accounts into recognizable names, quiet brands into conversations, and ordinary campaigns into moments people actually talk about.</p>
       </div>
@@ -485,7 +510,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
       </div>
       <div class="grid4 stagger">
         <div class="card"><span class="tag">Tier 1</span><h3>Spark</h3><p style="font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink)">$20<span class="muted" style="font-size:.8rem;font-family:var(--mono)">/mo</span></p><p>For new creators and early-stage brands ready to get seen.</p></div>
-        <div class="card"><span class="tag">Tier 2</span><h3>Buzz</h3><p style="font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink)">$50<span class="muted" style="font-size:.8rem;font-family:var(--mono)">/mo</span></p><p>For growing influencers, small brands, and side businesses.</p></div>
+        <div class="card"><span class="tag t-coral">Founding client offer</span><h3>Buzz</h3><p class="preview-price"><s>$50</s>$20<small>/mo for 3 months</small></p><p>First 3 clients, in exchange for an honest testimonial. Cancel anytime. For growing influencers, small brands, and side businesses.</p></div>
         <div class="card" style="border-color:#7c3aed"><span class="tag" style="color:#7c3aed;border-color:#7c3aed">Tier 3 · Popular</span><h3>Hype Engine</h3><p style="font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink)">$100<span class="muted" style="font-size:.8rem;font-family:var(--mono)">/mo</span></p><p>For serious creators and businesses ready to scale.</p></div>
         <div class="card"><span class="tag">Tier 4</span><h3>Fame Mode</h3><p style="font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink)">$250<span class="muted" style="font-size:.8rem;font-family:var(--mono)">/mo</span></p><p>For anyone who wants aggressive visibility, every week.</p></div>
       </div>
@@ -501,7 +526,10 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
       <span class="eyebrow" style="display:inline-flex">Final boarding call</span>
       <h2 style="margin:1rem auto">Invisible brands<br>don't get <span class="grad-text">chosen</span>.</h2>
       <p class="lead" style="margin:0 auto 2.2rem;max-width:54ch">Your competitors are posting right now. The question is who gets remembered. Start engineering your popularity today.</p>
-      <a href="#contact" class="btn btn-hot magnetic" style="font-size:1rem;padding:1.15rem 2.2rem">Start Getting Popular</a>
+      <div class="cta-row" style="justify-content:center">
+        <a href="#contact" class="btn btn-hot magnetic" style="font-size:1rem;padding:1.15rem 2.2rem">Book my free 20-min call</a>
+        <a href="https://www.instagram.com/wbpopular/" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">DM 'AUDIT' on Instagram</a>
+      </div>
     </div>
   </section>
 </div>
@@ -557,15 +585,19 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
           <ul><li>Monthly social media audit</li><li>Basic content direction</li><li>5 post ideas per month</li><li>Hashtag &amp; keyword suggestions</li><li>Profile optimization checklist</li><li>Monthly growth tips</li></ul>
           <div class="pay"><span class="pay-tag">Start Small. Get Seen.</span><div id="pp-spark" class="paypal-box"></div><span class="pay-secure">🔒 Secure subscription via PayPal</span></div>
         </div>
-        <div class="plan">
+        <div class="plan plan-founding">
+          <span class="flag">Founding client offer</span>
           <span class="pname">Buzz</span>
-          <div class="pprice">$50<small>/month</small></div>
+          <div class="pprice"><s class="pwas">$50</s>$20<small class="term">/mo for 3 months</small></div>
+          <p class="offer-terms">First 3 clients, in exchange for an honest testimonial. Cancel anytime.</p>
           <p class="pfor">Growing influencers, small brands, and side businesses</p>
           <ul><li>Everything in Spark</li><li>12 monthly content ideas</li><li>1 monthly campaign concept</li><li>Competitor visibility check</li><li>Bio &amp; profile optimization</li><li>Monthly content calendar</li><li>Basic performance review</li></ul>
-          <div class="pay"><span class="pay-tag">Create the Buzz</span><div id="pp-buzz" class="paypal-box"></div><span class="pay-secure">🔒 Secure subscription via PayPal</span></div>
+          <div class="pay">
+            <a href="#contact" class="btn btn-hot btn-wide magnetic" data-plan="Buzz">Claim founding spot</a>
+            <p class="pay-note">No card today. After your free call we send a $20/mo PayPal invoice. Cancel anytime.</p>
+          </div>
         </div>
         <div class="plan hot">
-          <span class="flag">Most subscribed</span>
           <span class="pname">Hype Engine</span>
           <div class="pprice">$100<small>/month</small></div>
           <p class="pfor">Serious creators, brands, and businesses ready to scale</p>
@@ -600,14 +632,14 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
       <div class="sec-head">
         <span class="eyebrow">About us</span>
         <h2>Attention is not luck. <span class="hl-acid">It's engineered.</span></h2>
-        <p class="lead">wannabepopular was born from a simple observation: great creators and great products lose every day to louder, sharper, better-positioned competitors. We exist to flip that.</p>
+        <p class="lead">wannabepopular was born from a simple observation: great creators and great products lose every day to louder, sharper, better-positioned competitors. We exist to flip that. Based in Dubai, working worldwide.</p>
       </div>
       <div class="founder rv">
-        <div class="avatar tilt">KS</div>
+        <div class="avatar tilt" aria-hidden="true">KS</div>
         <div>
-          <span class="tag t-acid">Founder &amp; CEO</span>
+          <span class="tag t-acid">Founder</span>
           <h3 style="font-size:1.6rem;margin:.8rem 0 .2rem">Kamalesh S</h3>
-          <p style="color:#d3caec">Kamalesh S founded wannabepopular with one belief: attention is not luck, it is engineered. As CEO, he leads the agency's strategy, growth direction, client positioning, and disruptive campaign philosophy. A sharp, modern operator with a deep understanding of internet culture, brand visibility, and digital systems, his vision is to help creators, brands, and businesses stop waiting to be discovered and start building visibility deliberately.</p>
+          <p style="color:#d3caec">I'm Kam, and I run wannabepopular myself. No account managers, no hand-offs. When you book a call, you talk to me. When your plan is built, I built it.</p>
         </div>
       </div>
     </div>
@@ -616,25 +648,30 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
   <section class="light" style="padding-top:clamp(50px,7vw,90px)">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="eyebrow">The team</span>
-        <h2>Attention architects.</h2>
+        <span class="eyebrow">The founder</span>
+        <h2>One founder. Zero fluff. All attention.</h2>
       </div>
-      <div class="grid2 stagger">
-        <div class="card tm tilt"><div class="avatar small">MF</div><div><b>Maya Fernandes</b><span class="role">Chief Strategy Officer</span><p>Maya leads brand positioning, campaign strategy, and growth planning. She specializes in turning vague brand ideas into sharp market narratives.</p></div></div>
-        <div class="card tm tilt"><div class="avatar small">AM</div><div><b>Arjun Mehta</b><span class="role">Head of Performance Marketing</span><p>Arjun manages paid media strategy, funnel optimization, campaign testing, and conversion-focused growth systems.</p></div></div>
-        <div class="card tm tilt"><div class="avatar small">LD</div><div><b>Leah D'Souza</b><span class="role">Creative Director</span><p>Leah leads creative concepts, visual identity direction, campaign messaging, and content ideas designed to stop scrolling.</p></div></div>
-        <div class="card tm tilt"><div class="avatar small">RN</div><div><b>Rohan Nair</b><span class="role">Head of Creator Growth</span><p>Rohan focuses on influencer strategy, personal branding, creator monetization, and audience-building systems.</p></div></div>
-        <div class="card tm tilt"><div class="avatar small">NR</div><div><b>Nadia Rahman</b><span class="role">Client Success Lead</span><p>Nadia manages client communication, monthly reporting, onboarding, and campaign coordination to keep every subscription moving forward.</p></div></div>
+      <div class="story rv">
+        <p>I'm Kamalesh, Kam for short. I've spent about nine years in tech, building and running IT infrastructure, networks and cloud systems. That job teaches you one thing fast: if something isn't visible, monitored and measured, it gets ignored. Online, it's the same story. The internet doesn't reward the best. It rewards the most visible.</p>
+        <p>I also did a marketing MBA, and wannabepopular is where the two sides meet: systems thinking plus marketing that refuses to blend in. It's founder-led and based in Dubai, and I work with businesses anywhere in the world.</p>
+        <p>I work with influencers, creators and brands who are good at what they do but get scrolled past. That means growing your audience, sharpening your positioning so people know exactly why to follow you, and building the kind of presence that gets brands and partners to reach out with deals. You create the content. My job is to make sure more people see it.</p>
+        <h3>How I work</h3>
+        <ul class="how">
+          <li><strong>You deal with me directly.</strong> Strategy, plan and replies come from the founder, not a junior account manager.</li>
+          <li><strong>A clear monthly plan.</strong> Content ideas, hooks, a calendar and campaign concepts you can actually post. No bloated retainers, no lock-ins.</li>
+          <li><strong>Visibility on purpose.</strong> Positioning, content and consistency built to get you noticed, never bots or fake followers.</li>
+        </ul>
+        <p class="founding-line"><strong>Founding clients:</strong> the first 3 get the Buzz plan (normally $50) at $20/month for 3 months, in exchange for an honest testimonial.</p>
       </div>
-      <p class="bigquote rv" style="margin-top:2.6rem;color:var(--ink)">We are strategists, creators, analysts, campaign builders, trend watchers, and attention architects. Our job is not to make your brand look busy. <em style="color:#7c3aed;text-shadow:none">Our job is to make people notice.</em></p>
+      <p class="bigquote rv" style="margin-top:2.6rem;color:var(--ink)">My job is not to make your brand look busy. <em style="color:#7c3aed;text-shadow:none">My job is to make people notice.</em></p>
     </div>
   </section>
 
   <section>
     <div class="wrap rv" style="text-align:center">
-      <h2>Want this team in your corner?</h2>
-      <p class="lead" style="margin:1rem auto 2rem">One subscription. A full bench of strategists. Zero excuses for staying invisible.</p>
-      <a href="#contact" class="btn btn-hot magnetic">Book a Strategy Call</a>
+      <h2>Want a founder in your corner?</h2>
+      <p class="lead" style="margin:1rem auto 2rem">One subscription. A real plan. Zero excuses for staying invisible.</p>
+      <a href="#contact" class="btn btn-hot magnetic">Book a Free Strategy Call</a>
     </div>
   </section>
 </div>
@@ -713,13 +750,18 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
   <section>
     <div class="wrap contact-grid">
       <div>
-        <span class="eyebrow">Contact</span>
-        <h2 style="margin:1rem 0">Ready to Stop Being <span class="glitch grad-text" data-text="Invisible?">Invisible?</span></h2>
+        <span class="eyebrow">Free strategy call</span>
+        <h2 style="margin:1rem 0">Book your free strategy call</h2>
         <p class="lead">Tell us who you are, what you are building, and how popular you want to become.</p>
         <div style="margin-top:2rem;display:grid;gap:1rem">
           <div class="notif"><div class="dot d-acid">⚡</div><div><b>Fast response</b><span>strategy replies within 24 hours</span></div></div>
           <div class="notif" style="animation-delay:.9s"><div class="dot d-cyan">☎</div><div><b>Free strategy call</b><span>20 minutes, zero pressure</span></div></div>
           <div class="notif" style="animation-delay:1.8s"><div class="dot d-violet">∞</div><div><b>No lock-ins</b><span>month-to-month subscriptions</span></div></div>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:hello@wannabepopular.com">hello@wannabepopular.com</a>
+          <a href="https://www.instagram.com/wbpopular/" target="_blank" rel="noopener noreferrer">Instagram · @wbpopular</a>
+          <a href="https://www.tiktok.com/@wannabepopular.com" target="_blank" rel="noopener noreferrer">TikTok · @wannabepopular.com</a>
         </div>
       </div>
       <form class="form" id="contactform" novalidate>
@@ -729,12 +771,9 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
           <select id="f-type"><option>Influencer / Creator</option><option>Brand</option><option>Business</option><option>Founder</option><option>Public figure</option><option>Other</option></select>
         </div>
         <div class="field"><label for="f-links">Current social links</label><input id="f-links" type="text" placeholder="instagram.com/you · tiktok.com/@you"></div>
-        <div class="field"><label for="f-budget">Monthly budget</label>
-          <select id="f-budget"><option>Under $50</option><option>$50 – $100</option><option>$100 – $250</option><option>$250 – $1,000</option><option>$1,000+</option></select>
-        </div>
         <div class="field"><label for="f-problem">Biggest growth problem</label><textarea id="f-problem" placeholder="Low reach? No engagement? Unclear positioning? Tell us."></textarea></div>
         <div class="field"><label for="f-tier">Preferred subscription tier</label>
-          <select id="f-tier"><option>Spark — $20/mo</option><option>Buzz — $50/mo</option><option>Hype Engine — $100/mo</option><option>Fame Mode — $250/mo</option><option>Unavoidable — Custom</option><option>Not sure yet</option></select>
+          <select id="f-tier"><option>Spark — $20/mo</option><option>Buzz — $20/mo for 3 months (was $50)</option><option>Hype Engine — $100/mo</option><option>Fame Mode — $250/mo</option><option>Unavoidable — Custom</option><option>Not sure yet</option></select>
         </div>
         <button type="submit" class="btn btn-hot btn-wide">Build My Popularity Plan</button>
         <div class="sent" id="sent">🎉 <b>Got it.</b> Your popularity plan request is in. We'll reply within 24 hours with first ideas and the right plan for you.</div>
@@ -750,7 +789,14 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
     <div class="f-grid">
       <div>
         <a href="#home" class="logo">wannabe<em>popular</em><span class="blink">_</span></a>
-        <p class="muted" style="font-size:.85rem;margin-top:.6rem;max-width:34ch">A creator growth agency &amp; digital marketing studio for people who refuse to stay invisible.</p>
+        <p class="muted" style="font-size:.85rem;margin-top:.6rem;max-width:34ch">A creator growth agency &amp; digital marketing studio for people who refuse to stay invisible. Based in Dubai, working worldwide.</p>
+        <div class="f-contact">
+          <a href="mailto:hello@wannabepopular.com">hello@wannabepopular.com</a>
+          <div class="f-social">
+            <a href="https://www.instagram.com/wbpopular/" target="_blank" rel="noopener noreferrer">Instagram · @wbpopular</a>
+            <a href="https://www.tiktok.com/@wannabepopular.com" target="_blank" rel="noopener noreferrer">TikTok · @wannabepopular.com</a>
+          </div>
+        </div>
       </div>
       <nav class="f-links">
         <a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#cases">Growth Lab</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
@@ -767,7 +813,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
   <div class="sub-card">
     <div class="sub-emoji">🎉</div>
     <h3>You're in <span class="hl-acid" id="subPlan">Fame Mode</span>.</h3>
-    <p>Your subscription is active. Our team will reach out within 24 hours to kick off your growth plan — keep an eye on your inbox.</p>
+    <p>Your subscription is active. I'll reach out within 24 hours to kick off your growth plan — keep an eye on your inbox.</p>
     <p class="sub-id">Subscription reference:<br><code id="subId">—</code></p>
     <button class="btn btn-hot" id="subClose">Let's get popular →</button>
   </div>
@@ -797,7 +843,6 @@ window.addEventListener('hashchange', route);
 /* ===== paypal subscription buttons (rendered lazily when pricing opens) ===== */
 const PAYPAL_PLANS = [
   {el:'pp-spark', name:'Spark',       plan:'P-37C82529BC452652KNIWWTQI', color:'gold'},
-  {el:'pp-buzz',  name:'Buzz',        plan:'P-92489431N7447382VNIWWT7I', color:'gold'},
   {el:'pp-hype',  name:'Hype Engine', plan:'P-5AU93241FJ842893HNIWWUJY', color:'gold'},
   {el:'pp-fame',  name:'Fame Mode',   plan:'P-18W49221FR217914KNIWWUSA', color:'gold'}
 ];
@@ -961,7 +1006,6 @@ document.getElementById('contactform').addEventListener('submit', async e => {
     email: email.value.trim(),
     'I am a': document.getElementById('f-type').value,
     'Social links': document.getElementById('f-links').value || '—',
-    'Monthly budget': document.getElementById('f-budget').value,
     'Biggest growth problem': document.getElementById('f-problem').value || '—',
     'Preferred tier': document.getElementById('f-tier').value
   };
@@ -984,7 +1028,7 @@ document.getElementById('contactform').addEventListener('submit', async e => {
   } catch(err){
     sent.style.display = 'block';
     sent.style.borderColor = 'rgba(255,77,94,.6)';
-    sent.innerHTML = '⚠ <b>Something went wrong.</b> Please try again, or email us directly at <a href="mailto:kamalesh@wannabepopular.com" style="color:var(--cyan)">kamalesh@wannabepopular.com</a>.';
+    sent.innerHTML = '⚠ <b>Something went wrong.</b> Please try again, or email us directly at <a href="mailto:hello@wannabepopular.com" style="color:var(--cyan)">hello@wannabepopular.com</a>.';
     btn.disabled = false; btn.textContent = origLabel;
   }
 });
