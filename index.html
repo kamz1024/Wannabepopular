@@ -267,6 +267,11 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,6,19,.72);backdrop-fi
 .where{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-top:.95rem}
 .story{max-width:68ch;display:grid;gap:1.05rem;font-size:1.05rem;color:#3a334c}
 .story h3{font-size:1.2rem;margin-top:.35rem}
+.disciplines{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin:1.6rem 0 .4rem}
+.disciplines .card{grid-column:span 2;padding:1.25rem 1.3rem}
+.disciplines .card:nth-child(4){grid-column:2 / span 2}
+.disciplines .card:nth-child(5){grid-column:4 / span 2}
+.disciplines h3{margin:.15rem 0 .4rem}
 .how{list-style:none;display:grid;gap:.8rem}
 .how li{padding-left:1.35rem;position:relative;line-height:1.55}
 .how li::before{content:"→";position:absolute;left:0;top:0;color:#7c3aed;font-weight:700}
@@ -349,6 +354,8 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
   .grid2,.grid3,.grid4,.plans,.versus,.stats{grid-template-columns:1fr}
   .enterprise{flex-direction:column;align-items:flex-start}
   .plan-founding{margin-top:1.1rem}
+  .disciplines{grid-template-columns:1fr}
+  .disciplines .card,.disciplines .card:nth-child(4),.disciplines .card:nth-child(5){grid-column:auto}
   #cursorGlow{display:none}
 }
 </style>
@@ -510,7 +517,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
       </div>
       <div class="grid4 stagger">
         <div class="card"><span class="tag">Tier 1</span><h3>Spark</h3><p style="font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink)">$20<span class="muted" style="font-size:.8rem;font-family:var(--mono)">/mo</span></p><p>For new creators and early-stage brands ready to get seen.</p></div>
-        <div class="card"><span class="tag t-coral">Founding client offer</span><h3>Buzz</h3><p class="preview-price"><s>$50</s>$20<small>/mo for 3 months</small></p><p>First 3 clients, in exchange for an honest testimonial. Cancel anytime. For growing influencers, small brands, and side businesses.</p></div>
+        <div class="card"><span class="tag t-coral">Founding client offer</span><h3>Buzz</h3><p class="preview-price"><s>$50</s>$20<small>/mo for 3 months</small></p><p>Our first 3 clients, in exchange for an honest testimonial. Cancel anytime. For growing influencers, small brands, and side businesses.</p></div>
         <div class="card" style="border-color:#7c3aed"><span class="tag" style="color:#7c3aed;border-color:#7c3aed">Tier 3 · Popular</span><h3>Hype Engine</h3><p style="font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink)">$100<span class="muted" style="font-size:.8rem;font-family:var(--mono)">/mo</span></p><p>For serious creators and businesses ready to scale.</p></div>
         <div class="card"><span class="tag">Tier 4</span><h3>Fame Mode</h3><p style="font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--ink)">$250<span class="muted" style="font-size:.8rem;font-family:var(--mono)">/mo</span></p><p>For anyone who wants aggressive visibility, every week.</p></div>
       </div>
@@ -589,7 +596,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
           <span class="flag">Founding client offer</span>
           <span class="pname">Buzz</span>
           <div class="pprice"><s class="pwas">$50</s>$20<small class="term">/mo for 3 months</small></div>
-          <p class="offer-terms">First 3 clients, in exchange for an honest testimonial. Cancel anytime.</p>
+          <p class="offer-terms">Our first 3 clients, in exchange for an honest testimonial. Cancel anytime.</p>
           <p class="pfor">Growing influencers, small brands, and side businesses</p>
           <ul><li>Everything in Spark</li><li>12 monthly content ideas</li><li>1 monthly campaign concept</li><li>Competitor visibility check</li><li>Bio &amp; profile optimization</li><li>Monthly content calendar</li><li>Basic performance review</li></ul>
           <div class="pay">
@@ -637,9 +644,9 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
       <div class="founder rv">
         <div class="avatar tilt" aria-hidden="true">KS</div>
         <div>
-          <span class="tag t-acid">Founder</span>
+          <span class="tag t-acid">Founder &amp; CEO</span>
           <h3 style="font-size:1.6rem;margin:.8rem 0 .2rem">Kamalesh S</h3>
-          <p style="color:#d3caec">I'm Kam, and I run wannabepopular myself. No account managers, no hand-offs. When you book a call, you talk to me. When your plan is built, I built it.</p>
+          <p style="color:#d3caec">Kamalesh S founded wannabepopular on one belief: attention is not luck, it is engineered. As Founder and CEO, he sets the agency's strategy, growth direction, and campaign philosophy, and leads the Dubai studio that builds visibility for creators, brands, and businesses.</p>
         </div>
       </div>
     </div>
@@ -648,28 +655,36 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
   <section class="light" style="padding-top:clamp(50px,7vw,90px)">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="eyebrow">The founder</span>
-        <h2>One founder. Zero fluff. All attention.</h2>
+        <span class="eyebrow">Our team</span>
+        <h2>A Dubai social growth team. Zero fluff. All attention.</h2>
       </div>
       <div class="story rv">
-        <p>I'm Kamalesh, Kam for short. I've spent about nine years in tech, building and running IT infrastructure, networks and cloud systems. That job teaches you one thing fast: if something isn't visible, monitored and measured, it gets ignored. Online, it's the same story. The internet doesn't reward the best. It rewards the most visible.</p>
-        <p>I also did a marketing MBA, and wannabepopular is where the two sides meet: systems thinking plus marketing that refuses to blend in. It's founder-led and based in Dubai, and I work with businesses anywhere in the world.</p>
-        <p>I work with influencers, creators and brands who are good at what they do but get scrolled past. That means growing your audience, sharpening your positioning so people know exactly why to follow you, and building the kind of presence that gets brands and partners to reach out with deals. You create the content. My job is to make sure more people see it.</p>
-        <h3>How I work</h3>
-        <ul class="how">
-          <li><strong>You deal with me directly.</strong> Strategy, plan and replies come from the founder, not a junior account manager.</li>
-          <li><strong>A clear monthly plan.</strong> Content ideas, hooks, a calendar and campaign concepts you can actually post. No bloated retainers, no lock-ins.</li>
-          <li><strong>Visibility on purpose.</strong> Positioning, content and consistency built to get you noticed, never bots or fake followers.</li>
-        </ul>
-        <p class="founding-line"><strong>Founding clients:</strong> the first 3 get the Buzz plan (normally $50) at $20/month for 3 months, in exchange for an honest testimonial.</p>
+        <p>wannabepopular is a Dubai-based social growth team for influencers, creators, and brands who are good at what they do but get scrolled past. The internet doesn't reward the best. It rewards the most visible.</p>
+        <p>We grow your audience, sharpen your positioning so people know exactly why to follow you, and build the kind of presence that gets brands and partners to reach out with deals. You create the content. Our team makes sure more people see it. Based in Dubai, working worldwide.</p>
       </div>
-      <p class="bigquote rv" style="margin-top:2.6rem;color:var(--ink)">My job is not to make your brand look busy. <em style="color:#7c3aed;text-shadow:none">My job is to make people notice.</em></p>
+      <div class="disciplines stagger">
+        <div class="card"><span class="tag">Strategy</span><h3>Brand &amp; Growth Strategy</h3><p>Positioning, offers, and the monthly plan that turns attention into a direction people can follow.</p></div>
+        <div class="card"><span class="tag">Creative</span><h3>Creative &amp; Short-Form Video</h3><p>Hooks, scripts, and campaign concepts built to stop the scroll and get shared.</p></div>
+        <div class="card"><span class="tag">Social</span><h3>Social Media Management</h3><p>Calendars, cadence, and the system that keeps your presence consistent.</p></div>
+        <div class="card"><span class="tag">Research</span><h3>Trend &amp; Audience Research</h3><p>What the culture is doing, who should see you, and where the next opening is.</p></div>
+        <div class="card"><span class="tag">Clients</span><h3>Client Growth</h3><p>Onboarding, reporting, and the follow-through that keeps every subscription moving.</p></div>
+      </div>
+      <div class="story rv" style="margin-top:1.8rem">
+        <h3>How we work</h3>
+        <ul class="how">
+          <li><strong>A clear monthly plan.</strong> Content ideas, hooks, a calendar, and campaign concepts you can actually post. No bloated retainers, no lock-ins.</li>
+          <li><strong>One studio, every discipline.</strong> Strategy, creative, social, research, and client growth sit on the same plan.</li>
+          <li><strong>Visibility on purpose.</strong> Positioning, content, and consistency built to get you noticed, never bots or fake followers.</li>
+        </ul>
+        <p class="founding-line"><strong>Founding clients:</strong> our first 3 clients get the Buzz plan (normally $50) at $20/month for 3 months, in exchange for an honest testimonial.</p>
+      </div>
+      <p class="bigquote rv" style="margin-top:2.6rem;color:var(--ink)">Our job is not to make your brand look busy. <em style="color:#7c3aed;text-shadow:none">Our job is to make people notice.</em></p>
     </div>
   </section>
 
   <section>
     <div class="wrap rv" style="text-align:center">
-      <h2>Want a founder in your corner?</h2>
+      <h2>Want our team in your corner?</h2>
       <p class="lead" style="margin:1rem auto 2rem">One subscription. A real plan. Zero excuses for staying invisible.</p>
       <a href="#contact" class="btn btn-hot magnetic">Book a Free Strategy Call</a>
     </div>
@@ -709,7 +724,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
           <h3>The Startup Nobody Understood</h3>
           <dl>
             <dt>The problem</dt><dd>A tech startup had a strong product but weak messaging — visitors left without understanding the value.</dd>
-            <dt>The system</dt><dd>Simplified the story, created comparison content, and built a founder-led visibility campaign across social and search.</dd>
+            <dt>The system</dt><dd>Simplified the story, created comparison content, and built a visibility campaign across social and search.</dd>
             <dt>The focus</dt><dd>Make the product instantly explainable, then make the founder the loudest credible voice in the niche.</dd>
           </dl>
         </div>
@@ -813,7 +828,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
   <div class="sub-card">
     <div class="sub-emoji">🎉</div>
     <h3>You're in <span class="hl-acid" id="subPlan">Fame Mode</span>.</h3>
-    <p>Your subscription is active. I'll reach out within 24 hours to kick off your growth plan — keep an eye on your inbox.</p>
+    <p>Your subscription is active. Our team will reach out within 24 hours to kick off your growth plan — keep an eye on your inbox.</p>
     <p class="sub-id">Subscription reference:<br><code id="subId">—</code></p>
     <button class="btn btn-hot" id="subClose">Let's get popular →</button>
   </div>
