@@ -421,7 +421,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
     <div class="wrap">
       <div class="stats stagger">
         <div class="stat"><div class="num" data-count="312" data-suffix="%">0%</div><div class="lab">Avg. visibility lift target</div></div>
-        <div class="stat"><div class="num" data-count="50" data-suffix="+">0</div><div class="lab">Content ideas / mo on top tier</div></div>
+        <div class="stat"><div class="num" data-count="50" data-suffix="">0</div><div class="lab">Content ideas / mo on Fame Mode</div></div>
         <div class="stat"><div class="num" data-count="15" data-suffix="">0</div><div class="lab">Growth services under one roof</div></div>
         <div class="stat"><div class="num" data-count="24" data-suffix="h">0</div><div class="lab">Strategy reply time</div></div>
       </div>
@@ -753,7 +753,8 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
         <div class="faq-item"><button class="faq-q">Can I cancel anytime?<span class="pm">+</span></button><div class="faq-a"><p>Yes. Every plan is month-to-month. No lock-ins, no exit interviews, no guilt trips. We'd rather earn your renewal with results.</p></div></div>
         <div class="faq-item"><button class="faq-q">What makes you different from normal agencies?<span class="pm">+</span></button><div class="faq-a"><p>Most agencies are built to keep clients comfortable. We're built to make clients visible. We move at internet speed, think in trends and culture, price by subscription instead of bloated retainers, and judge ourselves on attention and growth — not activity.</p></div></div>
         <div class="faq-item"><button class="faq-q">Do you use bots or fake followers?<span class="pm">+</span></button><div class="faq-a"><p>No. Fake numbers are weak strategy. We focus on positioning, content, campaigns, paid strategy, and visibility systems that can actually support a brand long-term.</p></div></div>
-        <div class="faq-item"><button class="faq-q">Which plan should I start with?<span class="pm">+</span></button><div class="faq-a"><p>Just starting out? Spark. Posting consistently but growing slowly? Buzz. Ready to treat growth seriously? Hype Engine. Want aggressive, weekly momentum? Fame Mode. Still unsure — book a free strategy call and we'll tell you straight.</p></div></div>
+        <div class="faq-item"><button class="faq-q">What's the founding client offer?<span class="pm">+</span></button><div class="faq-a"><p>Our first 3 clients get the Buzz plan, normally $50/mo, at $20/mo for 3 months, in exchange for an honest testimonial. Cancel anytime.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Which plan should I start with?<span class="pm">+</span></button><div class="faq-a"><p>Just starting out? Spark. Posting consistently but growing slowly? Buzz. Ready to treat growth seriously? Hype Engine. Want aggressive, weekly momentum? Fame Mode — that's the plan with 50 content ideas a month. Still unsure — book a free strategy call and we'll tell you straight.</p></div></div>
       </div>
       <div class="rv" style="margin-top:2.4rem"><a href="#contact" class="btn btn-hot magnetic">Still curious? Talk to us</a></div>
     </div>
@@ -788,10 +789,10 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(21
         <div class="field"><label for="f-links">Current social links</label><input id="f-links" type="text" placeholder="instagram.com/you · tiktok.com/@you"></div>
         <div class="field"><label for="f-problem">Biggest growth problem</label><textarea id="f-problem" placeholder="Low reach? No engagement? Unclear positioning? Tell us."></textarea></div>
         <div class="field"><label for="f-tier">Preferred subscription tier</label>
-          <select id="f-tier"><option>Spark — $20/mo</option><option>Buzz — $20/mo for 3 months (was $50)</option><option>Hype Engine — $100/mo</option><option>Fame Mode — $250/mo</option><option>Unavoidable — Custom</option><option>Not sure yet</option></select>
+          <select id="f-tier"><option>Spark — $20/mo</option><option>Buzz — $20/mo for 3 months (was $50)</option><option>Hype Engine — $100/mo</option><option>Fame Mode — $250/mo</option><option>Unavoidable — Custom</option><option selected>Not sure yet</option></select>
         </div>
-        <button type="submit" class="btn btn-hot btn-wide">Build My Popularity Plan</button>
-        <div class="sent" id="sent">🎉 <b>Got it.</b> Your popularity plan request is in. We'll reply within 24 hours with first ideas and the right plan for you.</div>
+        <button type="submit" class="btn btn-hot btn-wide">Request my free 20-min call</button>
+        <div class="sent" id="sent">🎉 <b>Got it.</b> We'll email you within 24 hours to pick a time for your free 20-min call.</div>
         <p class="form-note">By submitting, you agree to be contacted about your growth plan. No spam. No bots. Ever.</p>
       </form>
     </div>
@@ -1015,7 +1016,7 @@ document.getElementById('contactform').addEventListener('submit', async e => {
 
   const payload = {
     access_key: WEB3FORMS_KEY,
-    subject: 'New popularity plan request — ' + name.value.trim(),
+    subject: 'Free 20-min call request — ' + name.value.trim(),
     from_name: 'wannabepopular website',
     name: name.value.trim(),
     email: email.value.trim(),
@@ -1035,8 +1036,8 @@ document.getElementById('contactform').addEventListener('submit', async e => {
     if(data.success){
       sent.style.display = 'block';
       sent.style.borderColor = 'rgba(204,255,0,.5)';
-      sent.innerHTML = '🎉 <b>Got it.</b> Your popularity plan request is in. We\'ll reply within 24 hours with first ideas and the right plan for you.';
-      btn.textContent = 'Plan Requested ✓';
+      sent.innerHTML = '🎉 <b>Got it.</b> We\'ll email you within 24 hours to pick a time for your free 20-min call.';
+      btn.textContent = 'Request sent ✓';
       form.reset();
       if(!reduced) burstConfetti();
     } else { throw new Error(data.message || 'Submission failed'); }
